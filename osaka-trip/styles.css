@@ -428,6 +428,7 @@ tr:last-child td { border-bottom: none; }
 .photo img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 12px;
@@ -479,6 +480,7 @@ tr:last-child td { border-bottom: none; }
 .warn-thumb img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 10px;
