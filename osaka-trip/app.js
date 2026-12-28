@@ -64,28 +64,37 @@
       var name = placeNameOf(btn);
       if (!name) return;
       copyText(name).then(function () {
-        showToast('복사됨: ' + name);
+        showToast('일본어 장소명 복사 완료: ' + name);
       }).catch(function () {
-        showToast('복사 실패 — 길게 눌러 직접 복사해 주세요');
+        showToast('복사 실패 — 일본어 원문을 길게 눌러 직접 복사해 주세요');
       });
     });
   });
 
-  /* ---------- Place search ---------- */
+  /* ---------- Place search (Korean + Japanese) ---------- */
   var searchInput = document.getElementById('placeSearch');
   var searchEmpty = document.getElementById('searchEmpty');
   var placeGroups = Array.prototype.slice.call(document.querySelectorAll('#places .place-group'));
 
+  function normalizeSearch(text) {
+    return (text || '').toLowerCase().replace(/\s+/g, '');
+  }
+
   if (searchInput) {
     searchInput.addEventListener('input', function () {
-      var q = searchInput.value.trim().toLowerCase();
+      var raw = searchInput.value.trim();
+      var tokens = raw ? raw.toLowerCase().split(/\s+/).map(normalizeSearch).filter(Boolean) : [];
       var anyShown = false;
       placeGroups.forEach(function (group) {
         var rows = Array.prototype.slice.call(group.querySelectorAll('.place-row'));
         var groupShown = false;
         rows.forEach(function (row) {
-          var hay = (row.textContent + ' ' + (row.getAttribute('data-ja') || '')).toLowerCase();
-          var match = !q || hay.indexOf(q) !== -1;
+          var hay = normalizeSearch(
+            row.textContent + ' ' +
+            (row.getAttribute('data-ja') || '') + ' ' +
+            (row.getAttribute('data-ko') || '')
+          );
+          var match = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
           row.hidden = !match;
           if (match) groupShown = true;
         });

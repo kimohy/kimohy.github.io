@@ -33,15 +33,33 @@ body {
 
 /* ---------- Header ---------- */
 .hero {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(255, 196, 120, 0.22), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(200, 67, 28, 0.30), transparent 50%),
-    linear-gradient(150deg, var(--navy) 0%, #1b3a5a 55%, #2b3448 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy) 0%, #1b3a5a 55%, #2b3448 100%);
   color: #fff;
-  padding: 30px 20px 26px;
+  padding: 46px 20px 30px;
 }
 
-.hero-inner { max-width: 860px; margin: 0 auto; }
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  opacity: 0.62;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 196, 120, 0.18), transparent 45%),
+    linear-gradient(180deg, rgba(13, 30, 49, 0.74) 0%, rgba(13, 30, 49, 0.58) 45%, rgba(13, 30, 49, 0.86) 100%);
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
 
 .hero-kicker {
   display: inline-block;
@@ -90,9 +108,17 @@ body {
 
 .hero-note {
   font-size: 12px;
-  color: #b9c9d8;
-  margin: 0;
+  color: #c7d5e2;
+  margin: 0 0 4px;
 }
+
+.hero-credit {
+  font-size: 11px;
+  color: #9db1c4;
+  margin: 8px 0 0;
+}
+
+.hero-note strong { color: #fff; }
 
 /* ---------- Sticky nav ---------- */
 .nav-wrap {
@@ -315,9 +341,16 @@ section { scroll-margin-top: 58px; padding-top: 26px; }
   margin-top: 6px;
 }
 
+.place-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--navy);
+}
+
 .jp {
   font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--muted);
   background: #f4f0e8;
   border-radius: 6px;
@@ -386,6 +419,157 @@ th {
   white-space: nowrap;
 }
 tr:last-child td { border-bottom: none; }
+
+/* ---------- Photos ---------- */
+.photo {
+  margin: 10px 0 6px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #eae3d6;
+}
+
+.photo figcaption {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.photo .credit {
+  display: block;
+  font-size: 10.5px;
+  color: #8a949d;
+  margin-top: 1px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+
+.photo-grid .photo { margin: 0; }
+
+.photo-grid .photo img { aspect-ratio: 4 / 3; }
+
+.photo.wide { margin: 0 0 14px; }
+.photo.wide img { aspect-ratio: 16 / 9; }
+
+/* ---------- Closed-place warning thumbnail ---------- */
+.callout.danger.warn-closed {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.warn-thumb {
+  position: relative;
+  flex: 0 0 150px;
+  max-width: 150px;
+}
+
+.warn-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #d9a595;
+  filter: grayscale(30%) brightness(0.94);
+}
+
+.closed-badge {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-6deg);
+  background: var(--red);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.thumb-credit {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #8b5b4b;
+}
+
+/* ---------- Route diagrams (inline SVG) ---------- */
+.route-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 12px 10px;
+  margin: 0 0 14px;
+}
+
+.route-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 7px;
+  color: var(--navy);
+}
+
+.route-title small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.route-svg {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.route-svg .node-box { fill: #ffffff; stroke: #e0d8c8; stroke-width: 1.2; }
+.route-svg .node-box.accent { fill: #fdf4f0; stroke: #efc3b5; }
+.route-svg .node-num { fill: var(--navy); }
+.route-svg .node-num-text { fill: #ffffff; font-size: 12.5px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+.route-svg .node-title { fill: #1e2933; font-size: 14px; font-weight: 700; }
+.route-svg .node-sub { fill: #5f6b76; font-size: 10.5px; font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.route-svg .link-line { stroke: #9fb3c8; stroke-width: 2; stroke-dasharray: 5 5; }
+.route-svg .link-text { fill: #1f4468; font-size: 10.8px; font-weight: 600; font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.route-svg .arrow-head { fill: #9fb3c8; }
+
+/* ---------- Footer photo credits ---------- */
+.credits {
+  margin-top: 12px;
+  border-top: 1px dashed var(--line);
+  padding-top: 10px;
+}
+.credits summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--muted);
+}
+.credits ul {
+  margin: 8px 0 4px;
+  padding-left: 18px;
+}
+.credits li { margin-bottom: 3px; }
+.credits code { font-size: 11px; }
 
 /* ---------- Course cards ---------- */
 .course {
@@ -559,12 +743,19 @@ footer p { margin: 0 0 6px; }
 @media (max-width: 480px) {
   .t-item { grid-template-columns: 62px 1fr; gap: 7px; }
   .t-time { font-size: 12px; }
-  .hero { padding: 24px 16px 20px; }
+  .hero { padding: 30px 16px 22px; }
   .card { padding: 14px 13px; }
+  .photo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .photo-grid .photo figcaption { font-size: 11.5px; }
+  .warn-thumb { flex-basis: 108px; max-width: 108px; }
+  .closed-badge { font-size: 10.5px; padding: 2px 6px; top: 6px; }
+  .callout.danger.warn-closed { gap: 9px; }
+  .place-name { font-size: 12.5px; }
 }
 
 @media print {
   .nav-wrap, #toast, .btn-reset { display: none; }
   body { background: #fff; }
-  .card, .t-body, .course, .place-row { box-shadow: none; }
+  .card, .t-body, .course, .place-row, .route-card { box-shadow: none; }
+  .photo img { border: none; }
 }
