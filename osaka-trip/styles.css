@@ -796,7 +796,10 @@ footer p { margin: 0 0 6px; }
 .rec-total strong { color: var(--red); font-size: 15px; }
 
 /* ---------- Comparison table ---------- */
-.table-wrap table.compare { min-width: 560px; }
+.table-wrap table.compare { min-width: 0; }
+.compare th,
+.compare td { padding: 7px 8px; font-size: 12.5px; }
+.compare th { white-space: normal; }
 .compare th .th-sub {
   display: block;
   font-size: 11px;
@@ -811,7 +814,9 @@ footer p { margin: 0 0 6px; }
   font-weight: 800;
   font-size: 12px;
   background: #faf7f1;
-  width: 78px;
+  width: 56px;
+  padding-left: 8px;
+  padding-right: 6px;
 }
 .compare td strong { color: var(--navy); }
 .compare tr.total td { background: #fff7f2; }
@@ -1102,6 +1107,10 @@ footer p { margin: 0 0 6px; }
   .calc-tip { margin: 10px 13px 13px; }
   .calc-input-row input { font-size: 23px; }
   .chip-btn { padding: 7px 12px; }
+  .compare th,
+  .compare td { padding: 6px 7px; font-size: 12px; }
+  .compare th:first-child,
+  .compare td:first-child { width: 50px; padding-left: 7px; padding-right: 5px; }
 }
 
 @media print {
