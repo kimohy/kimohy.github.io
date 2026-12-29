@@ -987,7 +987,13 @@ footer p { margin: 0 0 6px; }
   border-bottom: 1px solid var(--line);
 }
 .calc-rate-note strong { color: var(--navy); }
-.calc-fields { padding: 14px 15px 4px; display: grid; gap: 4px; }
+.calc-fields {
+  padding: 14px 15px 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.calc-field { min-width: 0; }
 .calc-field label {
   display: block;
   font-size: 12.5px;
@@ -1011,7 +1017,8 @@ footer p { margin: 0 0 6px; }
 }
 .calc-symbol { font-size: 18px; font-weight: 800; color: var(--navy); flex: 0 0 auto; }
 .calc-input-row input {
-  flex: 1;
+  flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   border: none;
   background: transparent;
